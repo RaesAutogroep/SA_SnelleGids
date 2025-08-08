@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicedesk Snelgids</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            padding: 1rem;
+        }
+        .accordion-content {
+            transition: max-height 0.3s ease-out;
+            overflow: hidden;
+            max-height: 0;
+        }
+        .accordion-content.active {
+            max-height: 500px; /* Voldoende hoogte voor de content */
+        }
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col items-center min-h-screen">
+
+    <div class="w-full max-w-4xl bg-white rounded-xl shadow-lg p-6 lg:p-8">
+        <!-- Header met titel en zoekbalk -->
+        <header class="mb-8">
+            <h1 class="text-3xl lg:text-4xl font-bold text-center text-gray-800 mb-2">Servicedesk Snelgids</h1>
+            <p class="text-center text-gray-500 mb-6">Snel en duidelijk antwoord op al uw vragen</p>
+
+            <!-- Zoekbalk -->
+            <div class="relative">
+                <input type="text" id="search-input" placeholder="Zoek op trefwoord (bv. DISS, wachters, garantie)..." class="w-full px-4 py-3 pl-10 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-200">
+                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+            </div>
+        </header>
+
+        <!-- Container voor alle secties -->
+        <main id="content-container">
+
+            <!-- HO aanmaken -->
+            <div class="topic-card bg-white p-6 rounded-lg mb-4 shadow-sm border border-gray-200">
+                <div class="flex justify-between items-center cursor-pointer" onclick="toggleAccordion('ho-content', this)">
+                    <h2 class="text-xl font-semibold text-gray-800">HO aanmaken</h2>
+                    <i class="fas fa-chevron-down text-gray-500 transition-transform duration-300"></i>
+                </div>
+                <div id="ho-content" class="accordion-content mt-4">
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>**Zoeken:** nummerplaat, chassisnummer, of klant/firma naam.</li>
+                        <li>**Kilometerstand:** altijd correct invullen.</li>
+                        <li>**Klantaanvraaglijnen:** gebruik zo veel mogelijk de officiële lijnen.</li>
+                        <li>**Klachten:** altijd nummeren.</li>
+                        <li>**DISS:** wagens ≤ 10 jaar, zie DISS-sectie voor details.</li>
+                        <li>**HO overzichtelijk:** verwijder oude Driver-opmerkingen, gebruik de sorteerfunctie, gebruik opmerkingen i.p.v. aanvraaglijnen.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Wachters -->
+            <div class="topic-card bg-white p-6 rounded-lg mb-4 shadow-sm border border-gray-200">
+                <div class="flex justify-between items-center cursor-pointer" onclick="toggleAccordion('wachters-content', this)">
+                    <h2 class="text-xl font-semibold text-gray-800">Wachters</h2>
+                    <i class="fas fa-chevron-down text-gray-500 transition-transform duration-300"></i>
+                </div>
+                <div id="wachters-content" class="accordion-content mt-4">
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>**Standaard:** 2 wachters om 8u15 en 2 om 13u.</li>
+                        <li>**Voorwaarden:** Enkel voor kleine werkzaamheden of onderhoud < 4 jaar / < 60.000 km.</li>
+                        <li>**Vermijden bij:** onderhoud met risico op bijkomende werken (remmen, banden) of leasewagens (wachten op goedkeuring MRT).</li>
+                        <li>**Uitzonderingen:** in overleg met Service Manager.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Onderhoudshistoriek -->
+            <div class="topic-card bg-white p-6 rounded-lg mb-4 shadow-sm border border-gray-200">
+                <div class="flex justify-between items-center cursor-pointer" onclick="toggleAccordion('historiek-content', this)">
+                    <h2 class="text-xl font-semibold text-gray-800">Onderhoudshistoriek & Info</h2>
+                    <i class="fas fa-chevron-down text-gray-500 transition-transform duration-300"></i>
+                </div>
+                <div id="historiek-content" class="accordion-content mt-4">
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>**Cross:** via historiek voertuig.</li>
+                        <li>**Elsa:** via wagenhistorie. Onderhoudsinterval: PR-nummers code 'SEA'.</li>
+                        <li>**MRT:** via historiek voertuig.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- DISS -->
+            <div class="topic-card bg-white p-6 rounded-lg mb-4 shadow-sm border border-gray-200">
+                <div class="flex justify-between items-center cursor-pointer" onclick="toggleAccordion('diss-content', this)">
+                    <h2 class="text-xl font-semibold text-gray-800">DISS</h2>
+                    <i class="fas fa-chevron-down text-gray-500 transition-transform duration-300"></i>
+                </div>
+                <div id="diss-content" class="accordion-content mt-4">
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>**Wanneer:** Bij elke klacht of werkplaatsconstatering.</li>
+                        <li>**Wagens:** ≤ 10 jaar oud.</li>
+                        <li>**Wie:** Altijd aan te maken door de Service Advisor.</li>
+                        <li>**Depannage:** Stilgevallen wagen 'ja' invullen.</li>
+                        <li>**Noteren:** DISS-nummer noteren als 'opmerking' op de HO.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Leasing -->
+            <div class="topic-card bg-white p-6 rounded-lg mb-4 shadow-sm border border-gray-200">
+                <div class="flex justify-between items-center cursor-pointer" onclick="toggleAccordion('leasing-content', this)">
+                    <h2 class="text-xl font-semibold text-gray-800">Leasing</h2>
+                    <i class="fas fa-chevron-down text-gray-500 transition-transform duration-300"></i>
+                </div>
+                <div id="leasing-content" class="accordion-content mt-4">
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>**Niet inbegrepen:** Vakantie/winterchecks en aanbieden keuring.</li>
+                        <li>**We Care:** Huurwagen nooit inbegrepen. Banden enkel bij Platinum.</li>
+                        <li>**Huurwagen D'Ieteren Lease:** Recht op huurwagen bij immobilisatie > 24u. **NOOIT** bij onderhoud.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Garantie -->
+            <div class="topic-card bg-white p-6 rounded-lg mb-4 shadow-sm border border-gray-200">
+                <div class="flex justify-between items-center cursor-pointer" onclick="toggleAccordion('garantie-content', this)">
+                    <h2 class="text-xl font-semibold text-gray-800">Garantie</h2>
+                    <i class="fas fa-chevron-down text-gray-500 transition-transform duration-300"></i>
+                </div>
+                <div id="garantie-content" class="accordion-content mt-4">
+                    <p class="text-gray-700">
+                        Doe bij het maken van een afspraak **NOOIT** uitspraak over wel of geen garantie. Dit wordt pas bepaald na de diagnose in de werkplaats.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Toonbankverkoop & Werkrubrieken -->
+            <div class="topic-card bg-white p-6 rounded-lg mb-4 shadow-sm border border-gray-200">
+                <div class="flex justify-between items-center cursor-pointer" onclick="toggleAccordion('toonbank-content', this)">
+                    <h2 class="text-xl font-semibold text-gray-800">Toonbankverkoop & Werkrubrieken</h2>
+                    <i class="fas fa-chevron-down text-gray-500 transition-transform duration-300"></i>
+                </div>
+                <div id="toonbank-content" class="accordion-content mt-4">
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>**Kleine werken:** Lichten afstellen, peilen bijvullen, ruitenwissers vervangen.</li>
+                        <li>**Lamp vervangen:** Gebruik 'onderdelen'. Standaard Werk2.</li>
+                        <li>**AdBlue:** Gebruik `ADBLUELE`.</li>
+                        <li>**RAES Service:** Enkel RS bijvullen, banden blazen, lichten afstellen na onderhoud zijn gratis services.</li>
+                    </ul>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <script>
+        // Functie voor de zoekfunctie
+        document.getElementById('search-input').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.topic-card');
+
+            cards.forEach(card => {
+                const title = card.querySelector('h2').textContent.toLowerCase();
+                const content = card.querySelector('.accordion-content').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Functie voor de inklapbare secties
+        function toggleAccordion(id, element) {
+            const content = document.getElementById(id);
+            const icon = element.querySelector('i');
+            
+            content.classList.toggle('active');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Initieel de accordions gesloten houden bij laden
+        document.addEventListener('DOMContentLoaded', () => {
+             document.querySelectorAll('.accordion-content').forEach(item => {
+                 item.style.maxHeight = '0';
+             });
+        });
+
+        // De oorspronkelijke toggleAccordion functie is geupdate.
+        // Eerst wordt de hoogte gezet op 0, en bij een klik wordt deze op de scrollhoogte gezet
+        function toggleAccordion(id, element) {
+            const content = document.getElementById(id);
+            const icon = element.querySelector('i');
+            
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.classList.remove('rotate-180');
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.classList.add('rotate-180');
+            }
+        }
+    </script>
+</body>
+</html>
